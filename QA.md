@@ -1,5 +1,17 @@
 # 驗證紀錄
 
+## 鎮晶坊品牌對齊驗證
+
+- 網站名稱、導覽、Footer、頁面標題、OG 分享標題與 favicon 已對齊鎮晶坊；未保留「暫用品牌」或「石與印」於執行中的網站。
+- Logo 與名片原圖未修改，公開副本與原圖一致。新畫卷為原創 SVG，未以其他品牌或不明授權照片代替。
+- 最終 typecheck、原始碼 lint（23 個檔案）、build、9 項單元測試與 18 項瀏覽器測試通過。
+- 正式 build 的首頁／詢價／詳情／關於頁，在 390／768／1440px 共 12 組量測皆無溢出、無破圖、單一 h1，且標題不超過兩行。畫面存於 `.taste-skill/brand-final/`，已忽略提交。
+- 調整前共同 9 組畫面無溢出或破圖；新版同樣維持 0，並加入品牌來源頁檢視。首輪桌面說明欄過窄已修復。
+- 已檢視 before／after 截圖，設計紀錄與自評見 `BRAND-DESIGN.md`。skill source lint 為 0 FAIL、2 日期格式 WARN；其 inspector 前後仍因 CDP timeout 未完成，未宣稱其門檻通過。
+- 無新增依賴、無修改 LINE 傳送規則、無變更交易或庫存邏輯；商家服務／商品資料繼續明確標示 Demo。
+
+---
+
 ## 2026-11-05 安裝／啟動問題追查
 
 已讀取使用者本機的 npm 失敗紀錄（`2026-11-04T16_35_50_039Z-debug-0.log`）：`npm ci` 在移除被舊 Vite 占用的 `@esbuild/win32-x64/esbuild.exe` 時發生 EPERM。本次重現另有 Rollup 原生模組被鎖定；關閉本專案先前啟動的 dev／preview 後，以既有快取完成乾淨安裝。未變更 package.json 或 lockfile，沒有證據顯示這次本機錯誤由 lockfile 造成。

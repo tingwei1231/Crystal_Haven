@@ -1,12 +1,12 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const output='.taste-skill/inspect';mkdirSync(output,{recursive:true});
+const output=process.argv[2] || '.taste-skill/inspect';mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({channel:'msedge',headless:true});
 const results=[];
 try{
   for(const width of [390,768,1440]){
     const page=await browser.newPage({viewport:{width,height:width===768?1024:900}});
-    for(const [name,route] of [['home','/'],['inquiry','/engraving/inquiry'],['detail','/crystals/sample-quartz']]){
+    for(const [name,route] of [['home','/'],['inquiry','/engraving/inquiry'],['detail','/crystals/sample-quartz'],['about','/about']]){
       await page.goto(`http://127.0.0.1:4173/#${route}`);
       for(let y=0;y<await page.evaluate(()=>document.body.scrollHeight);y+=650){await page.evaluate(y=>window.scrollTo(0,y),y);await page.waitForTimeout(100);}
       await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(800);

@@ -1,0 +1,19 @@
+// Original code-native river-town illustration, inspired by the supplied business card.
+import { mkdirSync, writeFileSync } from 'node:fs';
+mkdirSync('public/images/brand', { recursive: true });
+const stroke = '#726c58';
+function house(x,y,w,h){
+  const roof=y-h;
+  return `<g transform="translate(${x} 0)"><path d="M0 ${y}V${roof}H${w}V${y}Z" fill="#e5dcc6"/><path d="M-9 ${roof}Q${w*.25} ${roof-8} ${w*.5} ${roof-34}Q${w*.75} ${roof-8} ${w+12} ${roof}L${w+3} ${roof+7}H0Z" fill="#b9b39c"/><path d="M0 ${roof+8}H${w}M7 ${roof+13}V${y}M${w-7} ${roof+13}V${y}M${w*.42} ${y}V${y-33}H${w*.65}V${y}"/><path d="M13 ${roof+21}h${w*.2}v17H13Z"/>${Array.from({length:7},(_,i)=>`<path d="M${i*w/7} ${roof-1}l4 -7"/>`).join('')}</g>`;
+}
+function tree(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q-9 -46 -3 -99M-3 -59L-34 -86M-2 -70L28 -108M-1 -86L-17 -118" stroke-width="2"/><g fill="#b9bba3" stroke="none" opacity=".8"><path d="M-42 -89q-30-11-12-30q-8-26 17-25q15-32 36-5q28-5 25 21q17 18-5 34q-24 18-61 5Z"/><path d="M10 -112q-14-20 9-30q14-15 27 0q28 0 17 24q-12 24-53 6Z"/></g><path d="M-49 -117q22-13 40 1m24-11q21-13 37 4" opacity=".5"/></g>`;}
+function boat(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-75 0Q0 25 77 -3L58 16Q2 39 -56 19Z" fill="#c4b99b"/><path d="M-35 -1Q-27-38 10-34Q41-30 43-3Z" fill="#d9ceb2"/><path d="M-23-2q2-28 25-30m12 1q17 11 17 27M-64 8Q0 29 65 7M43-11l48-36"/><path d="M-8-35v-76m0 7L35-83L-8-56" fill="#e7dec9"/><circle cx="45" cy="-20" r="4" fill="${stroke}"/><path d="M45-16l-3 15m2-12l15-6"/></g>`;}
+let village='';
+for(let i=0;i<17;i++){const x=75+i*81, y=290+Math.sin(i*.75)*29;village+=house(x,y,60+(i%3)*9,47+(i%4)*11);}
+let hatches='';
+for(let i=0;i<65;i++){const x=35+i*27,y=470+((i*31)%130);hatches+=`<path d="M${x} ${y}q${16+i%8} -4 ${39+i%10} -1" opacity="${.14+(i%3)*.05}"/>`;}
+let bridge='';
+for(let i=0;i<22;i++){const x=755+i*13,dy=(x-895)/140;const y=354+dy*dy*49;bridge+=`<path d="M${x} ${y}v-19"/>`;}
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 650" width="1800" height="650"><defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="1800" height="650" fill="#eae3d2"/><rect width="1800" height="650" filter="url(#paper)" opacity=".055"/><g stroke="${stroke}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><g opacity=".18" fill="#a9ad97" stroke="none"><path d="M0 199L95 119l54 18 85-95 68 66 51-15 88 93 67-71 82 90H0Z"/><path d="M988 212l94-99 60 40 63-91 100 100 81-29 86 100 71-75 80 55 67-108 110 99v57Z"/></g><g opacity=".27"><path d="M0 216Q170 186 291 211T530 215M1100 210q250-47 700 8M67 149l42-23 36 20m47-29l42-41 49 48m984 38l36-70 43 58m255 27l28-65 46 79"/></g><path d="M0 353Q238 288 469 330T813 356L1050 379Q1290 300 1800 337V408Q1400 363 1165 426Q1020 464 897 438Q485 361 0 417Z" fill="#d7d5bd" stroke="none"/><g opacity=".82">${village}</g><path d="M0 355Q220 309 478 354T760 392M1077 404Q1379 329 1800 373" stroke-width="3"/><g>${tree(34,356,1.35)}${tree(370,335,.8)}${tree(1444,344,1.2)}${tree(1592,360,1.5)}${tree(1729,373,1.1)}</g><path d="M738 415Q889 267 1068 415L1062 442Q889 306 744 441Z" fill="#c8bea4"/><path d="M750 406Q891 280 1053 407M747 421Q888 300 1060 422" stroke-width="2"/>${bridge}<path d="M755 381Q893 257 1049 382"/><path d="M760 375Q896 252 1048 376"/>${boat(540,481,1.05)}${boat(1216,505,.75)}${boat(95,525,.55)}${hatches}<path d="M0 610Q293 522 526 598T1000 630T1451 593T1800 610V650H0Z" fill="#c4c6ad" stroke="none"/><g opacity=".55"><path d="M0 610Q293 522 526 598M1000 630q280-65 451-37M1500 595q170-19 300 15"/>${tree(1710,623,.75)}</g></g></svg>`;
+writeFileSync('public/images/brand/river-scroll.svg',svg);
+console.log('Created original river-town scroll illustration.');

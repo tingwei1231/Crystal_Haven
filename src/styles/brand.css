@@ -1,0 +1,102 @@
+/* The supplied card fixes the palette: warm paper, ink, and a cinnabar stone seal. */
+:root {
+  --bg: #f2ede2;
+  --surface: #e6dfd1;
+  --ink: #302f29;
+  --muted: #696256;
+  --accent: #a33832;
+  --accent-ink: #fffaf0;
+  color-scheme: light;
+}
+
+.brand-mark { display: block; width: 40px; height: 80px; flex-shrink: 0; mix-blend-mode: multiply; }
+.wordmark { font-size: 30px; gap: 16px; }
+.wordmark small { font-size: 13px; margin-top: 6px; color: var(--muted); }
+.header { height: 112px; }
+.nav-cta { background: var(--accent); color: var(--accent-ink); padding-inline: 22px; }
+.nav a.active { color: var(--accent); }
+.demo-banner { font-size: 13px; background: #e9e2d5; color: #6b6255; }
+.button { padding-inline: 28px; }
+.button:hover { background: #882c27; }
+.button.secondary:hover { background: #d9cfbe; }
+.button:disabled:hover { background: var(--accent); transform: none; }
+.nav-cta:hover { opacity: 1; background: #882c27; }
+.brand-hero { margin: 32px var(--margin) 0; padding: 48px 42px 22px; background: #eae3d2; }
+.hero-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); align-items: center; margin-bottom: 24px; gap: 48px; }
+.hero h1 { font-size: clamp(50px, 5.8vw, 84px); line-height: 1.2; }
+.hero-brand-name { margin-top: 22px; font-size: 17px; }
+.hero-copy { display: block; width: 100%; max-width: 380px; padding-right: 0; justify-self: end; }
+.hero-copy p { font-size: 17px; }
+.hero-copy p:first-child { display: block; }
+.hero-copy p + p { margin-top: 18px; }
+.hero-copy .button { margin-top: 26px; }
+.scroll-picture { position: relative; overflow: hidden; }
+.hero-media img { height: clamp(290px, 31vw, 430px); object-position: center; background: #eae3d2; }
+.hero-seal { position: absolute; right: 4%; top: 12%; display: flex; align-items: center; gap: 24px; }
+.hero-seal .brand-mark { width: clamp(56px, 5vw, 88px); height: clamp(112px, 10vw, 176px); }
+.hero-seal p { writing-mode: vertical-rl; font-family: "PMingLiU", serif; font-size: 17px; letter-spacing: .15em; line-height: 2; }
+.hero-media figcaption { font-size: 13px; padding-top: 12px; }
+.service-story img, .crystal-item img, .detail-image, .service-detail img { background: #eee8dc; }
+.collection .product-image { background: #eee8dc; }
+.service-story h2, .section-heading h2, .process h2, .faq > h2 { font-weight: 400; }
+.footer { background: #e9e2d4; padding-top: 64px; }
+.footer-signature { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.footer-signature .brand-mark { width: 68px; height: 136px; }
+.footer-brand { margin-top: 40px; margin-bottom: 20px; color: var(--accent); font-size: clamp(90px, 17vw, 248px); letter-spacing: .1em; }
+.footer-bottom { padding-top: 16px; font-size: 13px; }
+input, select, textarea { border-color: #9e9585; background: #faf6ee; }
+.error { color: #a12b28; }
+[aria-invalid=true] { border-color: #a12b28; }
+.copy-status { color: #7d2c27; }
+.summary { background: #e9e2d4; }
+.brand-reference { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 8vw; }
+.brand-reference figure { max-width: 430px; }
+.brand-reference img { aspect-ratio: 1; object-fit: contain; background: transparent; }
+.brand-reference h2 { margin-bottom: 30px; }
+.brand-reference p { max-width: 42ch; }
+.about-story, .notes { align-items: start; }
+.page .brand-reference + .about-story { margin-top: 100px; }
+
+@media (max-width: 1100px) {
+  .brand-hero { padding: 38px 28px 20px; }
+  .hero-copy { padding-right: 0; max-width: 29ch; }
+  .hero-heading { gap: 30px; }
+  .hero h1 { font-size: 60px; }
+  .hero-seal { right: 2%; top: 8%; gap: 14px; }
+}
+@media (max-width: 767px) {
+  .header { height: 94px; }
+  .brand-mark { width: 34px; height: 68px; }
+  .wordmark { font-size: 26px; gap: 12px; }
+  .wordmark small { font-size: 13px; margin-top: 4px; }
+  .nav.open { top: 94px; background: #e6dfd1; }
+  .nav-cta { background: var(--accent); }
+  .brand-hero { margin-top: 22px; padding: 28px 18px 18px; }
+  .hero h1 { font-size: 46px; }
+  .hero-brand-name { font-size: 14px; margin-top: 18px; white-space: nowrap; }
+  .hero-heading { margin-bottom: 16px; }
+  .hero-heading { display: block; }
+  .hero-copy { margin-top: 26px; max-width: none; }
+  .hero-copy p { font-size: 16px; }
+  .hero-copy p:first-child { display: none; }
+  .hero-copy .button { margin-top: 22px; }
+  .hero-media img { height: 260px; width: 100%; object-position: 48% center; }
+  .hero-seal { top: 8px; right: 3px; gap: 8px; }
+  .hero-seal .brand-mark { width: 45px; height: 90px; }
+  .hero-seal p { font-size: 13px; line-height: 1.6; }
+  .hero-media figcaption { display: block; font-size: 13px; }
+  .hero-media figcaption span { display: block; }
+  .hero-media figcaption span + span { margin-top: 3px; }
+  .footer { padding-top: 40px; }
+  .footer-brand { font-size: 23vw; letter-spacing: .06em; }
+  .footer-signature { gap: 12px; }
+  .footer-signature .brand-mark { width: 34px; height: 68px; }
+  .brand-reference { grid-template-columns: 1fr; gap: 32px; }
+  .brand-reference figure { max-width: 100%; }
+  .brand-reference h2 { font-size: 28px; }
+  .page .brand-reference + .about-story { margin-top: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-hero img { animation: none; }
+}

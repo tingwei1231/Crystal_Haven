@@ -15,7 +15,7 @@ const title=escape(`${siteConfig.brandName}${siteConfig.demoMode?' Demo':''}｜$
 html=html.replace(/<title>.*?<\/title>/,`<title>${title}</title>`)
   .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/,`$1${title}$2`)
   .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*("\s*\/?>)/g,`$1${escape(siteConfig.description)}$2`);
-if (url) html=html.replace('</head>',`<link rel="canonical" href="${escape(url)}" /><meta property="og:url" content="${escape(url)}" /><meta property="og:image" content="${escape(url)}images/hero.webp" /></head>`);
+if (url) html=html.replace('</head>',`<link rel="canonical" href="${escape(url)}" /><meta property="og:url" content="${escape(url)}" /><meta property="og:image" content="${escape(url)}${escape(siteConfig.visuals.cardImage)}" /></head>`);
 if (!siteConfig.demoMode) {
   if (!url) throw new Error('Production requires VITE_SITE_URL.');
   const catalog=JSON.parse(readFileSync('src/data/crystals.json','utf8'));

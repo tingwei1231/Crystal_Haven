@@ -1,5 +1,7 @@
 # 設計決策與檢視
 
+> 以下保留初版 Demo 的歷史設計紀錄。現行「鎮晶坊」名稱、名片與風景石印章品牌對齊，請參閱 [BRAND-DESIGN.md](BRAND-DESIGN.md)。
+
 已完整閱讀安裝於 `C:/Users/User/.agents/skills/design-taste-frontend/SKILL.md` 的 skill，執行 draw／source lint／inspector。
 
 ## 方向探索

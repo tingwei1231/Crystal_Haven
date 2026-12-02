@@ -8,6 +8,7 @@ import { Media } from './components/Media';
 import { LineInquiry } from './components/LineInquiry';
 import InquiryPage from './pages/InquiryPage';
 import type { Crystal } from './types';
+import { BrandMark } from './components/BrandMark';
 
 const faq = [
   ['如何開始訂製？', '先填寫刻印需求，檢查摘要後自行開啟 LINE、確認並傳送。店家收到訊息後，再人工確認可製作性與正式報價。'],
@@ -25,7 +26,7 @@ function Header() {
   useEffect(() => { setOpen(false); }, [location.pathname]);
   function closeWithEscape(event: React.KeyboardEvent) { if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); } }
   return <header className="header" onKeyDown={closeWithEscape}>
-    <Link to="/" className="wordmark" aria-label={`${site.brandName}首頁`}><span className="seal-mark" aria-hidden="true">石<br />印</span><span>{site.brandName}<small>{site.brandEnglishName}</small></span></Link>
+    <Link to="/" className="wordmark" aria-label={`${site.brandName}首頁`}><BrandMark /><span>{site.brandName}<small>{site.tagline}</small></span></Link>
     <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{open ? '關閉選單 ×' : '選單 ＋'}</button>
     <nav id="main-nav" aria-label="主要導覽" className={open ? 'nav open' : 'nav'}>
       <NavLink to="/engraving">刻印服務</NavLink><NavLink to="/crystals">水晶選品</NavLink><NavLink to="/about">關於我們</NavLink>
@@ -34,7 +35,7 @@ function Header() {
   </header>;
 }
 function Footer() {
-  return <footer className="footer"><div className="footer-top"><h2>留一方，<br />屬於自己的印記。</h2><div><Link className="button" to="/engraving/inquiry">開始刻印詢價 ↗</Link><p>{site.tagline}</p><p>LINE {site.lineOfficialId || '尚未設定'}</p></div></div><div className="footer-brand">{site.brandName}</div><div className="footer-bottom"><span>{site.brandEnglishName} · {site.demoMode ? 'Demo 暫用品牌' : site.tagline}</span><Link to="/about#privacy">隱私與聯絡資訊</Link><span>{site.visuals.credit}</span></div></footer>;
+  return <footer className="footer"><div className="footer-top"><h2>留一方，<br />屬於自己的印記。</h2><div><Link className="button" to="/engraving/inquiry">開始刻印詢價 ↗</Link><p>{site.tagline}</p><p>LINE {site.lineOfficialId || '尚未設定'}</p></div></div><div className="footer-signature"><div className="footer-brand">{site.brandName}</div><BrandMark /></div><div className="footer-bottom"><span>{site.brandName} · {site.demoMode ? 'Demo 展示站' : site.tagline}</span><Link to="/about#privacy">隱私與聯絡資訊</Link><span>{site.visuals.credit}</span></div></footer>;
 }
 function CrystalItem({ item }: { item: Crystal }) {
   return <article className="crystal-item" data-reveal><Link to={`/crystals/${item.slug}`} className="product-image" aria-label={`查看${item.name}`}><Media src={item.images[0]} alt={`${item.name}${item.isSample ? '原創繪製示意圖' : '商品實拍'}`} /></Link><div className="product-info"><h3><Link to={`/crystals/${item.slug}`}>{item.name}</Link></h3><p>{item.isSample ? '示意狀態：' : ''}{statusLabels[item.status]}</p></div><p className="muted">{item.isSample ? 'Demo 示意資料・非真實庫存' : item.priceTwd === null ? '價格請詢問' : `NT$ ${item.priceTwd.toLocaleString()}（運費另確認）`}</p></article>;
@@ -45,9 +46,9 @@ function Process() {
 function Home() {
   const featured = filterCrystals(crystals).filter(item => item.featured).slice(0, 6);
   return <>
-    <section className="hero">
-      <div className="hero-heading"><h1 data-reveal>天然成礦。<br />用心刻印。</h1><div className="hero-copy" data-reveal><p>看見原石的紋理，<br />留下文字的分量。</p><p>天然水晶原礦與印章刻印，<br />從一份清楚的需求開始。</p><Link className="button" to="/engraving/inquiry">開始刻印詢價 ↗</Link></div></div>
-      <figure className="hero-media" data-reveal><Media src={site.visuals.heroImage} alt={site.visuals.heroAlt} priority /><figcaption><span>原石的稜線，印面的刻痕。</span><span>{site.visuals.heroCredit}</span></figcaption></figure>
+    <section className="hero brand-hero">
+      <div className="hero-heading"><div data-reveal><h1>一方石景。<br />一枚好印。</h1><p className="hero-brand-name">鎮晶坊・天然水晶與專業刻印</p></div><div className="hero-copy" data-reveal><p>取一段天然紋理，<br />留一份字裡心意。</p><p>從原礦的稜面，到印面的筆畫。<br />先把需求說清楚，再一起細細琢磨。</p><Link className="button" to="/engraving/inquiry">開始刻印詢價 ↗</Link></div></div>
+      <figure className="hero-media" data-reveal><div className="scroll-picture"><Media src={site.visuals.heroImage} alt={site.visuals.heroAlt} priority /><div className="hero-seal"><BrandMark /><p>天然水晶<br />專業刻印</p></div></div><figcaption><span>一卷人間煙火，一方石上風景。</span><span>{site.visuals.heroCredit}</span></figcaption></figure>
     </section>
     <section className="service-story section"><div data-reveal><h2>一方小印，<br />有自己的分量。</h2><p>從日常用章到一份心意，先把想刻的文字與希望的風格說清楚，再與店家討論適合的材質及尺寸。</p>{services.some(item => item.isSample) && <p className="muted">目前為示意服務；實際承接項目待店家確認。</p>}<Link className="text-link" to="/engraving">認識刻印服務 ↗</Link></div><figure data-reveal><Media src={site.visuals.sealImage} alt={site.visuals.sealAlt} /><figcaption>{site.visuals.sealCredit}</figcaption></figure></section>
     <section className="section collection"><div className="section-heading" data-reveal><h2>礦石，各有性格。</h2><Link className="text-link" to="/crystals">查看全部選品 ↗</Link></div><p data-reveal>不以完美複製為美。從稜面、透光與紋理，慢慢看見每一塊的不同。</p><div className="crystal-grid">{featured.map(item => <CrystalItem key={item.id} item={item} />)}</div>{!featured.length && <p>精選商品整理中。</p>}</section>
@@ -78,7 +79,7 @@ function CrystalDetail() {
 function About() {
   const contacts = [['公開店址', site.address], ['營業時間', site.businessHours], ['聯絡電話', site.phone]];
   const socials = [['Instagram', site.instagramUrl], ['Facebook', site.facebookUrl], ['地圖', site.mapUrl]];
-  return <div className="page"><div className="page-intro"><h1>自然的紋理，<br />手作的印記。</h1><p>一處認識礦石與刻印的起點。<br />{site.demoMode ? '目前是待店家補齊資訊的 Demo 展示站。' : site.tagline}</p></div><section className="about-story"><h2>關於{site.brandName}</h2><div><p>{site.story}</p>{site.demoMode && <p>「{site.brandName}」為暫用名稱。未宣稱店家年資、認證、顧客評價或服務數量。</p>}</div></section><section className="section notes"><h2>店家資訊</h2><div><dl>{contacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || '待店家提供'}</dd></div>)}</dl><p>LINE：{site.lineOfficialId || '尚未設定'}</p>{socials.filter(([, url]) => /^https:\/\//.test(url)).map(([name, url]) => <a className="text-link" key={name} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}<Link className="button" to="/engraving/inquiry">整理刻印需求 ↗</Link></div></section><section id="privacy" className="section notes"><h2>隱私與交易提醒</h2><div><p>{site.privacyNote}</p><p>只有在您點擊 LINE 連結後，摘要才透過 LINE URL 帶入；之後的資料處理由 LINE 平台及店家依其政策辦理。本站沒有分析追蹤、付款、訂單資料庫或自動訊息功能。</p><p>{site.tradePolicy}</p></div></section><section className="section notes"><h2>影像素材</h2><p>{site.visuals.sourceNote}</p></section></div>;
+  return <div className="page"><div className="page-intro"><h1>自然的紋理，<br />手作的印記。</h1><p>一處認識礦石與刻印的起點。<br />{site.demoMode ? '目前是待店家補齊資訊的 Demo 展示站。' : site.tagline}</p></div><section className="brand-reference"><figure><Media src={site.visuals.cardImage} alt="鎮晶坊原有名片：清明上河圖風格背景與朱紅風景石形印章標誌" priority /><figcaption>鎮晶坊・店家提供的名片</figcaption></figure><div><h2>石成風景，印記成名。</h2><p>風景石的自然輪廓，包容了「鎮晶坊」三字。朱紅印色落在山水街景之間，是這張名片，也是網站視覺的起點。</p><p>沿著畫卷的留白，認識原礦，也慢慢說好一方印的細節。</p></div></section><section className="about-story section"><h2>關於{site.brandName}</h2><div><p>{site.story}</p>{site.demoMode && <p>品牌名稱與視覺依店家提供素材設定；服務、價格與商品資料仍為 Demo，待店家確認。</p>}</div></section><section className="section notes"><h2>店家資訊</h2><div><dl>{contacts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || '待店家提供'}</dd></div>)}</dl><p>LINE：{site.lineOfficialId || '尚未設定'}</p>{socials.filter(([, url]) => /^https:\/\//.test(url)).map(([name, url]) => <a className="text-link" key={name} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}<Link className="button" to="/engraving/inquiry">整理刻印需求 ↗</Link></div></section><section id="privacy" className="section notes"><h2>隱私與交易提醒</h2><div><p>{site.privacyNote}</p><p>只有在您點擊 LINE 連結後，摘要才透過 LINE URL 帶入；之後的資料處理由 LINE 平台及店家依其政策辦理。本站沒有分析追蹤、付款、訂單資料庫或自動訊息功能。</p><p>{site.tradePolicy}</p></div></section><section className="section notes"><h2>影像素材</h2><p>{site.visuals.sourceNote}</p></section></div>;
 }
 function NotFound() { return <div className="page not-found"><h1>這一頁，還沒刻好。</h1><p>找不到您要的頁面或商品，可能已移除或尚未公開。</p><Link to="/" className="button">回到首頁 ↗</Link></div>; }
 
@@ -105,5 +106,5 @@ function RouteEffects() {
   return null;
 }
 export default function App() {
-  return <><a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>跳至主要內容</a><Header />{site.demoMode && <div className="demo-banner">Demo 展示站 · 品牌、服務與商品皆待店家確認{!site.lineOfficialId && ' · LINE 尚未設定'}</div>}<main id="main" tabIndex={-1}><Routes><Route path="/" element={<Home />} /><Route path="/engraving" element={<Engraving />} /><Route path="/engraving/inquiry" element={<InquiryPage />} /><Route path="/crystals" element={<Crystals />} /><Route path="/crystals/:slug" element={<CrystalDetail />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} /></Routes></main><Footer /><RouteEffects /></>;
+  return <><a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>跳至主要內容</a><Header />{site.demoMode && <div className="demo-banner">Demo 展示站 · 服務與商品資料待店家確認{!site.lineOfficialId && ' · LINE 尚未設定'}</div>}<main id="main" tabIndex={-1}><Routes><Route path="/" element={<Home />} /><Route path="/engraving" element={<Engraving />} /><Route path="/engraving/inquiry" element={<InquiryPage />} /><Route path="/crystals" element={<Crystals />} /><Route path="/crystals/:slug" element={<CrystalDetail />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} /></Routes></main><Footer /><RouteEffects /></>;
 }

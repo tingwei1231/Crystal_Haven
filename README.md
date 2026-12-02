@@ -1,6 +1,6 @@
-# 石與印 Demo
+# 鎮晶坊
 
-依根目錄 `spec.md` P0/MVP 建立的 React + TypeScript + Vite + Tailwind CSS 靜態網站。暫用品牌「石與印」，並非已確認店名。原有 `image/`、`taste-skill/` 與 `spec.md` 保留不動。
+依根目錄 `spec.md` P0/MVP 建立的 React + TypeScript + Vite + Tailwind CSS 靜態網站。品牌名稱為店家確認的「鎮晶坊」；標誌與美術以 `image/` 的風景石形印章 logo、清明上河圖風格名片為依據。服務與商品仍保留 Demo 標示。原始 `image/`、`taste-skill/` 與 `spec.md` 保留不動。
 
 ## 本機執行
 
@@ -69,7 +69,7 @@ LINE 範例：`lineOfficialId: '@實際公開ID'`，請用官方帳號後台核�
 
 圖檔放在 `public/images/`，資料填 `images/檔名.webp`。WebP 同時準備 1200px 主圖與 `檔名-640.webp`，元件自動產生 srcset。其他圖片格式不自動套 srcset。每件商品圖片陣列可放多張。
 
-`scripts/art.mjs` 與 `scripts/rasterize.mjs` 是原創示意圖的可重製來源。前者生成 SVG，後者使用本機 Edge 將它們轉成 WebP。這些圖不是商品實拍；網站圖說、商品及關於頁均已標示。沒有使用外部照片／影片，也沒有外部攝影授權聲明。替換前請確認店家有圖片使用權及照片未洩漏客戶印文。
+`scripts/art.mjs` 與 `scripts/rasterize.mjs` 是原創示意圖的可重製來源。前者生成 SVG，後者使用本機 Edge 將它們轉成 WebP。`scripts/brand-art.mjs` 繪製首頁的河岸長卷 SVG。品牌 logo／名片原圖複製至 `public/images/brand/`，不修改原始素材；Logo 透過 SVG viewport 與 CSS 顯示石形區域，保留原有文字。這些商品圖不是實拍，頁面已標示。替換素材時請確認店家有圖片使用權及照片未洩漏客戶印文。
 
 ## Demo 與正式上線
 
@@ -77,7 +77,7 @@ Demo 可部署供檢視，預設 `demoMode: true`、全站提示及 `noindex`。
 
 正式上線前：
 
-1. 店家確認品牌與 Logo、公開 LINE ID／加好友網址。
+1. 品牌名稱與目前使用的 logo 已由店家確認；仍須補充公開 LINE ID／加好友網址。
 2. 確認服務、材質／尺寸／字體、報價及交期描述，替換 Demo 資料。
 3. 提供實拍照片、品名／規格／價格／費用／實際狀態；將真實資料設為 `isSample: false`，移除或隱藏未用示意商品，停用未用示意服務。
 4. 提供公開聯絡資訊、營業時間、取件／寄送範圍及費用。
@@ -115,6 +115,8 @@ Remove-Item Env:VITE_BASE_PATH, Env:VITE_SITE_URL, Env:PLAYWRIGHT_BASE_PATH
 ## 驗證與限制
 
 實際紀錄見 [QA.md](QA.md)，設計方向與截圖檢視見 [DESIGN.md](DESIGN.md)。
+
+現行鎮晶坊品牌方向、原圖使用方式、畫卷插畫與新版截圖評估見 [BRAND-DESIGN.md](BRAND-DESIGN.md)。
 
 - 環境封鎖 npm／開放圖庫下載，因此依既有快取鎖定可執行的相容版本；Vite 使用 5.4.21，未宣稱是目前最新版本。正式維護時請在連網環境更新至受支援穩定版並重新驗證。
 - ESLint 與 Vitest 無可用快取，未完成這兩套工具整合。`npm run lint` 是 Babel AST 的專案原始碼檢查；`npm test` 使用 Node 內建 test runner。React 實際互動由 Playwright 驗證，不將替代工具宣稱為 ESLint／Vitest。
