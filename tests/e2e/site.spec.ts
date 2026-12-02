@@ -56,3 +56,31 @@ test('failed product images have an accessible fallback',async({page})=>{
   await expect(page.getByRole('img',{name:'白水晶簇原創繪製示意圖'})).toContainText('影像待補充');
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('engraving preview reflects the text, shape, cutting style and layout example', async ({ page }) => {
+  await page.goto('./#/engraving');
+  await page.getByLabel('服務類型（必填）').selectOption('demo-name-seal');
+  await page.getByRole('button', { name: '王小明範例' }).click();
+  await expect(page.getByLabel('刻印文字（必填）')).toHaveValue('王小明');
+  await page.getByLabel('印面形狀').selectOption('圓章');
+  await page.getByLabel('刻法').selectOption('陰刻');
+  await expect(page.getByRole('img', { name: '圓章陰刻預覽，王小明' }).locator('rect')).toHaveAttribute('rx', '74');
+  await page.getByRole('button', { name: '檢查詢價摘要' }).click();
+  await expect(page.locator('.summary-text')).toContainText('印面：圓章');
+  await expect(page.locator('.summary-text')).toContainText('刻法：陰刻');
+});
+
+test('crystal comparison persists item IDs across navigation and reload', async ({ page }) => {
+  await page.goto('./#/crystals/sample-quartz');
+  await expect(page.getByText('Demo 尺寸比較示意', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: '加入詢問清單' }).click();
+  await page.goto('./#/crystals/sample-smoky');
+  await page.getByRole('button', { name: '加入詢問清單' }).click();
+  await page.getByRole('link', { name: '詢問清單（2）' }).click();
+  await page.reload();
+  await expect(page.locator('.summary-text')).toContainText('DEMO-CR-001');
+  await expect(page.locator('.summary-text')).toContainText('DEMO-CR-002');
+  await expect(page.locator('.summary-text')).toContainText('標示價格：待店家確認');
+  await page.getByRole('button', { name: '移除白水晶簇' }).click();
+  await expect(page.locator('.summary-text')).not.toContainText('DEMO-CR-001');
+});

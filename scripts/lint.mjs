@@ -13,7 +13,7 @@ function walk(node,file){
   if(node.type==='DebuggerStatement')report(file,node,'Remove debugger statement.');
   if(node.type==='CallExpression'&&node.callee?.name==='eval')report(file,node,'eval is forbidden.');
   if(node.type==='JSXAttribute'&&node.name?.name==='dangerouslySetInnerHTML')report(file,node,'Render user content as text.');
-  if(node.type==='MemberExpression'&&['localStorage','sessionStorage'].includes(node.object?.name))report(file,node,'Do not persist inquiry data.');
+  if(node.type==='MemberExpression'&&['localStorage','sessionStorage'].includes(node.object?.name || node.object?.property?.name)&&file!==join('src','components','CrystalInquiryList.tsx'))report(file,node,'Only the crystal ID list may use browser storage.');
   if(node.type==='JSXOpeningElement'){
     const attrs=node.attributes||[];
     const find=name=>attrs.find(a=>a.name?.name===name);

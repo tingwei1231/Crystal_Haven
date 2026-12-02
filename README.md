@@ -63,17 +63,23 @@ npm run test:e2e
 
 LINE 範例：`lineOfficialId: '@實際公開ID'`，請用官方帳號後台核對的英數 ID；不要填範例 placeholder。`lineAddFriendUrl` 接受官方 `https://lin.ee/...` 或 `https://line.me/...` 網址。不設定時依公開 ID 建立備援。
 
+將店家提供的 LINE 官方帳號 QR Code 放入 `public/images/`，並將 `lineQrImage` 設為例如 `images/line-qr.png`，LINE 備援視窗會顯示它。
+
 `src/data/engraving-services.json`：只啟用確認承接的項目。每筆包含 id、名稱、說明、材質、尺寸、字體、可空的起價、交期說明、圖片、enabled、isSample。此版本只有明確標示的 Demo 姓名章，不假設公司章或特殊用途。
 
 `src/data/crystals.json`：複製一筆新增商品，維持唯一 id／slug，不需要修改 JSX。狀態為 available／reserved／sold／hidden。沒有確認的價格、重量、尺寸使用 null；照片依實際商品替換。`hidden` 只是 UI 不公開，靜態 JSON 仍可存在公開 bundle，不能當成保密機制。
 
 圖檔放在 `public/images/`，資料填 `images/檔名.webp`。WebP 同時準備 1200px 主圖與 `檔名-640.webp`，元件自動產生 srcset。其他圖片格式不自動套 srcset。每件商品圖片陣列可放多張。
 
+商品可用 `dimensionsMm` 提供 `width`、`height`、`depth` 的毫米數值。短片放在 `public/`，並把相對路徑加入 `videos` 陣列，支援 MP4 與 WebM，依序出現在照片後方。商品與刻印服務皆可填寫 `subtitle` 和 `tags`。
+
 `scripts/art.mjs` 與 `scripts/rasterize.mjs` 是原創示意圖的可重製來源。前者生成 SVG，後者使用本機 Edge 將它們轉成 WebP。`scripts/brand-art.mjs` 繪製首頁的河岸長卷 SVG。品牌 logo／名片原圖複製至 `public/images/brand/`，不修改原始素材；Logo 透過 SVG viewport 與 CSS 顯示石形區域，保留原有文字。這些商品圖不是實拍，頁面已標示。替換素材時請確認店家有圖片使用權及照片未洩漏客戶印文。
 
 ## Demo 與正式上線
 
 Demo 可部署供檢視，預設 `demoMode: true`、全站提示及 `noindex`。不會成立訂單、收款、保存表單、傳送訊息或保留庫存。重新整理／離開表單頁即清除記憶體內容。只有使用者點擊 LINE 草稿連結時才帶入摘要，仍須在 LINE 自行確認及傳送。
+
+水晶詢問清單最多保存三件商品的編號於目前瀏覽器，移除商品後會更新清單。
 
 正式上線前：
 

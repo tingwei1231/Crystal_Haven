@@ -10,6 +10,7 @@ export const siteConfig = {
   },
   tradePolicy: '交易、校稿、付款、修改／取消及售後政策待店家提供，請先與店家確認，勿依示意內容付款。',
   lineOfficialId: '', lineAddFriendUrl: '', instagramUrl: '', facebookUrl: '', phone: '', address: '', businessHours: '', mapUrl: '',
+  lineQrImage: '',
   siteUrl: import.meta.env?.VITE_SITE_URL || '', shippingSupported: false, pickupSupported: false,
   inquiryLimits: { text: 40, notes: 300, quantity: 99 },
   story: '鎮晶坊的標誌以自然風景石的輪廓，收進「鎮晶坊」三字；名片則以清明上河圖風格的街景與山水為底。從一枚印記到一幅長卷，讓天然礦石與刻印工藝有了共同的風景。',
